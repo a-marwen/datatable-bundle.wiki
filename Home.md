@@ -99,3 +99,78 @@ class UserDataTable extends AbstractDataTable
         return new Response(json_encode($users->create(UserDataTable::class, $request->query->all())));
     }
 ```
+# Advanced usage :
+# 1. Using custom query : 
+
+If you need to use a custom query then all you need to do is : 
+## Create the custom query in your entity repository
+```
+public function UserListQuery($params)
+    {
+        return $this->createQueryBuilder('a')->andWhere('a.active = :active')->setParameter('active', $params['active']);
+    }
+```
+## Add the method "getCustomQuery()" in your UserDataTable class
+```
+public function getCustomQuery()
+    {
+        return 'UserListQuery';
+    }
+```
+## Add the paramater in your controller
+```
+/**
+     * @Route("/list_users_ajax", name="list_users_ajax")
+     */
+    public function listAjaxAction(Request $request)
+    {
+        $users = $this->get('datatable_factory');
+        return new Response(json_encode($users->create(UserDataTable::class, $request->query->all(), ['active' => 1])));
+    }
+```
+# 2. Using buttons 
+To add buttons in your datatable you need to : 
+## Add your field with type button in your UserDataTable class
+```
+public function buildDataTable(DataTableBuilderInterface $builder)
+    {
+        $builder
+            ->add(
+                'id',
+                'string'
+            )
+            ->add(
+                'username',
+                'string'
+            )
+            ->add(
+                'email,
+                'string'
+            )
+           ->add(
+                'action',
+                'button',
+                [
+                    'name'   => 'detail',
+                    'class'  => 'btn btn-primary',
+                    'id'     => 'id',
+                    'url'    => 'user_detail'
+                ]
+            )
+        ;
+
+        return $builder;
+
+    }
+```
+# 3. Handeling Date fields 
+```
+// The default date format is 'Y-m-d H:i:s'
+->add(
+                'createdAt',
+                'date',
+                [
+                    'format' => 'Y-m-d',
+                ]
+            )
+```
