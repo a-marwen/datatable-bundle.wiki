@@ -95,8 +95,8 @@ class UserDataTable extends AbstractDataTable
      */
     public function listAjaxAction(Request $request)
     {
-        $users = $this->get('datatable_factory');
-        return new Response(json_encode($users->create(UserDataTable::class, $request->query->all())));
+        $userDataTable = $this->get('datatable_factory');
+        return new Response(json_encode($userDataTable->create(UserDataTable::class, $request->query->all())));
     }
 ```
 # Advanced usage :
