@@ -58,7 +58,7 @@ class UserDataTable extends AbstractDataTable
 {% block javascripts %}
     {{ parent() }}
     <script src="https://cdn.datatables.net/1.10.6/js/jquery.dataTables.min.js"></script>
-
+    {% include "@MarwenDataTable/datatable/datatable.html.twig" %}
     <script>
         $(function() {
              // Setup - add a text input to each footer cell
@@ -76,13 +76,12 @@ class UserDataTable extends AbstractDataTable
             }
         } );
     } );
-           let table =  $('#user-list').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "ajax": "{{ path('list_users_ajax') }}",
-                "sAjaxDataProp": "data",
-                "pageLength": 10,
-            });
+   let params = {
+       table: $('#user-list'),
+       ajax: "{{ path('list_users_ajax') }}",
+       pageLength: 1,
+    }
+    datatable(params);
         });
     </script>
 {% endblock %}
